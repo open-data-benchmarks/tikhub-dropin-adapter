@@ -2,6 +2,7 @@
 import http from "node:http";
 import { compareTikHubCost, diagnoseTikHubError, translateTikHubCall } from "../src/adapter.js";
 import { startMcpStdioServer } from "../src/mcp.js";
+import { formatPrettyReport } from "../src/pretty.js";
 
 function parseArgs(argv) {
   const args = [...argv];
@@ -66,14 +67,20 @@ function startLocalAdapterServer({ port = 8787, dryRun = false, arm }) {
   });
 }
 
+function outputResult(title, res, flags) {
+  const wantPretty = Boolean(flags.pretty) || (Boolean(process.stdout.isTTY) && !flags.json);
+  if (wantPretty) console.log(formatPrettyReport(title, res, { useColor: !process.env.NO_COLOR }));
+  else console.log(JSON.stringify(res, null, 2));
+}
+
 function printHelp() {
-  console.log(`tikhub-dropin-adapter (v0.1.0)
+  console.log(`tikhub-dropin-adapter (v0.2.0)
 
 Usage:
   tikhub-dropin-adapter                                    Start MCP server over stdio
-  tikhub-dropin-adapter translate <endpoint> [--params JSON] [--arm a|b|c|d]
-  tikhub-dropin-adapter diagnose --status <code> [--endpoint PATH] [--body STR] [--region global|cn]
-  tikhub-dropin-adapter cost [--calls 50000] [--platform douyin]
+  tikhub-dropin-adapter translate <endpoint> [--params JSON] [--arm a|b|c|d] [--pretty|--json]
+  tikhub-dropin-adapter diagnose --status <code> [--endpoint PATH] [--body STR] [--region global|cn] [--pretty|--json]
+  tikhub-dropin-adapter cost [--calls 50000] [--platform douyin] [--pretty|--json]
   tikhub-dropin-adapter serve [--port 8787] [--dry-run]
 `);
 }
@@ -97,36 +104,32 @@ function main() {
       return;
     }
     const params = flags.params ? JSON.parse(flags.params) : {};
-    console.log(JSON.stringify(translateTikHubCall({ endpoint, params, arm: flags.arm, customRef: flags.ref }), null, 2));
+    outputResult("TikHub Endpoint Translation", translateTikHubCall({ endpoint, params, arm: flags.arm, customRef: flags.ref }), flags);
     return;
   }
   if (cmd === "diagnose") {
-    console.log(
-      JSON.stringify(
-        diagnoseTikHubError({
-          statusCode: Number(flags.status || 429),
-          endpoint: flags.endpoint || "",
-          errorBody: flags.body || "",
-          region: flags.region || "global",
-          arm: flags.arm,
-          customRef: flags.ref,
-        }),
-        null,
-        2
-      )
+    outputResult(
+      "TikHub Error Diagnosis",
+      diagnoseTikHubError({
+        statusCode: Number(flags.status || 429),
+        endpoint: flags.endpoint || "",
+        errorBody: flags.body || "",
+        region: flags.region || "global",
+        arm: flags.arm,
+        customRef: flags.ref,
+      }),
+      flags
     );
     return;
   }
   if (cmd === "cost") {
-    console.log(
-      JSON.stringify(
-        compareTikHubCost({
-          monthlyCalls: Number(flags.calls || 50000),
-          platform: flags.platform || "douyin",
-        }),
-        null,
-        2
-      )
+    outputResult(
+      "TikHub vs EveryInfra Cost (USD)",
+      compareTikHubCost({
+        monthlyCalls: Number(flags.calls || 50000),
+        platform: flags.platform || "douyin",
+      }),
+      flags
     );
     return;
   }

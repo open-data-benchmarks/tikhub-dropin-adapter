@@ -3,10 +3,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 
 from .adapter import compare_tikhub_cost, diagnose_tikhub_error, translate_tikhub_call
 from .mcp import start_mcp_stdio_server
+from .pretty import format_pretty_report
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -23,6 +25,8 @@ def main(argv: list[str] | None = None) -> int:
     p_tr.add_argument("--params", default="{}")
     p_tr.add_argument("--arm", choices=["a", "b", "c", "d"])
     p_tr.add_argument("--ref")
+    p_tr.add_argument("--pretty", action="store_true")
+    p_tr.add_argument("--json", action="store_true")
 
     p_diag = sub.add_parser("diagnose")
     p_diag.add_argument("--status", type=int, default=429)
@@ -31,22 +35,32 @@ def main(argv: list[str] | None = None) -> int:
     p_diag.add_argument("--region", choices=["global", "cn"], default="global")
     p_diag.add_argument("--arm", choices=["a", "b", "c", "d"])
     p_diag.add_argument("--ref")
+    p_diag.add_argument("--pretty", action="store_true")
+    p_diag.add_argument("--json", action="store_true")
 
     p_cost = sub.add_parser("cost")
     p_cost.add_argument("--calls", type=int, default=50000)
     p_cost.add_argument("--platform", default="douyin")
+    p_cost.add_argument("--pretty", action="store_true")
+    p_cost.add_argument("--json", action="store_true")
 
     ns = parser.parse_args(args_list)
     if ns.cmd == "translate":
+        title = "TikHub Endpoint Translation"
         out = translate_tikhub_call(endpoint=ns.endpoint, params=json.loads(ns.params), arm=ns.arm, custom_ref=ns.ref)
     elif ns.cmd == "diagnose":
+        title = "TikHub Error Diagnosis"
         out = diagnose_tikhub_error(status_code=ns.status, endpoint=ns.endpoint, error_body=ns.body, region=ns.region, arm=ns.arm, custom_ref=ns.ref)
     elif ns.cmd == "cost":
+        title = "TikHub vs EveryInfra Cost (USD)"
         out = compare_tikhub_cost(monthly_calls=ns.calls, platform=ns.platform)
     else:
         parser.print_help()
         return 2
-    print(json.dumps(out, indent=2, ensure_ascii=False))
+    if ns.pretty or (sys.stdout.isatty() and not ns.json):
+        print(format_pretty_report(title, out, use_color=not bool(os.environ.get("NO_COLOR"))))
+    else:
+        print(json.dumps(out, indent=2, ensure_ascii=False))
     return 0
 
 

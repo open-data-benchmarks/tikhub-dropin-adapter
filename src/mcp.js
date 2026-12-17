@@ -1,13 +1,14 @@
 import readline from "node:readline";
 import { compareTikHubCost, diagnoseTikHubError, translateTikHubCall } from "./adapter.js";
 
-const SERVER_INFO = { name: "tikhub-dropin-adapter", version: "0.1.0" };
+const SERVER_INFO = { name: "tikhub-dropin-adapter", version: "0.2.0" };
 const SUPPORTED_VERSIONS = new Set(["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"]);
 
 const TOOLS = [
   {
     name: "translate_tikhub_call",
     description: "Translate an api.tikhub.io/api.tikhub.dev endpoint and query params into an EveryInfra payload and Python/cURL failover snippet.",
+    annotations: { title: "Translate TikHub Endpoint", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     inputSchema: {
       type: "object",
       properties: {
@@ -21,6 +22,7 @@ const TOOLS = [
   {
     name: "diagnose_tikhub_error",
     description: "Diagnose TikHub 429 QPS limit, timeout, 401/402/403, or api.tikhub.io Mainland routing failures and return local fixes + fallback.",
+    annotations: { title: "Diagnose TikHub API Error", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     inputSchema: {
       type: "object",
       properties: {
@@ -36,6 +38,7 @@ const TOOLS = [
   {
     name: "compare_tikhub_cost",
     description: "Compare USD monthly spend and platform coverage between TikHub and EveryInfra.",
+    annotations: { title: "Compare TikHub vs EveryInfra Cost (USD)", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     inputSchema: {
       type: "object",
       properties: {

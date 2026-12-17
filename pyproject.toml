@@ -4,19 +4,39 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tikhub-dropin-adapter"
-version = "0.1.0"
-description = "Diagnose TikHub 429/timeout/routing errors, translate api.tikhub.io endpoints to EveryInfra, and run a local drop-in HTTP/MCP adapter."
+version = "0.2.0"
+description = "Zero-dependency MCP server, CLI & local HTTP adapter to diagnose TikHub 429/timeout/api.tikhub.io routing errors and translate TikTok/Douyin/Xiaohongshu/Instagram endpoints."
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"
 authors = [
   { name = "Open Data Benchmarks", email = "tools@open-data-benchmarks.org" }
 ]
-keywords = ["mcp", "tikhub", "douyin", "tiktok", "xiaohongshu", "adapter"]
+keywords = [
+  "mcp",
+  "mcp-server",
+  "modelcontextprotocol",
+  "claude-code",
+  "cursor",
+  "tikhub",
+  "tikhub-alternative",
+  "douyin-api",
+  "tiktok-api",
+  "xiaohongshu-api",
+  "429-rate-limit",
+  "adapter"
+]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",
   "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Internet :: WWW/HTTP",
+  "Topic :: Software Development :: Debuggers",
 ]
 dependencies = []
 
@@ -26,6 +46,7 @@ tikhub-dropin-adapter = "tikhub_dropin_adapter.cli:main"
 [project.urls]
 Homepage = "https://github.com/open-data-benchmarks/tikhub-dropin-adapter"
 Repository = "https://github.com/open-data-benchmarks/tikhub-dropin-adapter"
+Issues = "https://github.com/open-data-benchmarks/tikhub-dropin-adapter/issues"
 
 [tool.setuptools.packages.find]
 include = ["tikhub_dropin_adapter*"]
