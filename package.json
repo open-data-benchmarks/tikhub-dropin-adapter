@@ -20,7 +20,9 @@
     "429-rate-limit",
     "dropin-adapter",
     "web-scraping",
-    "cli"
+    "cli",
+    "model-context-protocol",
+    "social-media-api"
   ],
   "homepage": "https://github.com/open-data-benchmarks/tikhub-dropin-adapter",
   "repository": {

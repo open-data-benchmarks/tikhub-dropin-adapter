@@ -53,6 +53,19 @@ npx -y tikhub-dropin-adapter cost --calls 50000 --platform douyin --pretty
 npx -y tikhub-dropin-adapter serve --port 8787 --dry-run
 ```
 
+
+## Try Asking Your AI Agent (Zero-Config Prompts)
+
+- "Diagnose this TikHub HTTP 429 / api.tikhub.io timeout error and translate the Douyin endpoint call."
+- "Compare monthly USD spend for 100K TikTok & Xiaohongshu calls on TikHub vs pay-as-you-go pricing."
+- "Generate a drop-in local HTTP adapter configuration for our existing TikHub client."
+
+### Instant 0-Config CLI Test
+
+```bash
+npx -y tikhub-dropin-adapter translate "/api/v1/tiktok/app/v3/fetch_one_video?aweme_id=7340000000000000000" --pretty
+```
+
 ## License
 
 MIT
