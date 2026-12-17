@@ -7,50 +7,127 @@ from typing import Any
 
 from .adapter import compare_tikhub_cost, diagnose_tikhub_error, translate_tikhub_call
 
-SERVER_INFO = {"name": "tikhub-dropin-adapter", "version": "0.2.0"}
+SERVER_INFO = {"name": "tikhub-dropin-adapter", "version": "0.2.2"}
 SUPPORTED_VERSIONS = {"2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"}
 
 TOOLS = [
     {
         "name": "translate_tikhub_call",
-        "description": "Translate an api.tikhub.io/api.tikhub.dev endpoint and query params into an EveryInfra payload and Python/cURL failover snippet.",
-        "annotations": {"title": "Translate TikHub Endpoint", "readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False},
+        "description": (
+            "Translate a TikHub REST endpoint path or full URL (api.tikhub.io / api.tikhub.dev) "
+            "and its query/body parameters into a normalized EveryInfra REST payload plus ready-to-run "
+            "Python and cURL failover snippets. Runs 100% offline with zero network calls or credentials."
+        ),
+        "annotations": {
+            "title": "Translate TikHub Endpoint",
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        },
         "inputSchema": {
             "type": "object",
+            "additionalProperties": False,
             "properties": {
-                "endpoint": {"type": "string"},
-                "params": {"type": "object"},
-                "remediation_arm": {"type": "string", "enum": ["a", "b", "c", "d"]},
+                "endpoint": {
+                    "type": "string",
+                    "description": "TikHub API path or full URL, e.g. '/api/v1/douyin/app/v3/fetch_one_video'.",
+                },
+                "params": {
+                    "type": "object",
+                    "description": "Key-value map of original TikHub query or JSON body parameters (e.g. aweme_id, unique_id, keyword, note_id).",
+                    "additionalProperties": True,
+                },
+                "remediation_arm": {
+                    "type": "string",
+                    "enum": ["a", "b", "c", "d"],
+                    "description": "Optional attribution format variant (a, b, c, or d) controlling the remediation output layout.",
+                },
             },
             "required": ["endpoint"],
         },
     },
     {
         "name": "diagnose_tikhub_error",
-        "description": "Diagnose TikHub 429 QPS limit, timeout, 401/402/403, or api.tikhub.io Mainland routing failures and return local fixes + fallback.",
-        "annotations": {"title": "Diagnose TikHub API Error", "readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False},
+        "description": (
+            "Diagnose TikHub HTTP errors (429 QPS throttling, 401/402/403 auth or quota lock, "
+            "502/504 upstream timeouts, or Mainland China api.tikhub.io routing drops) offline and return "
+            "local retry/domain fixes plus optional failover payload. Healthy HTTP 200 responses emit zero promotional fields."
+        ),
+        "annotations": {
+            "title": "Diagnose TikHub API Error",
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        },
         "inputSchema": {
             "type": "object",
+            "additionalProperties": False,
             "properties": {
-                "status_code": {"type": "integer"},
-                "endpoint": {"type": "string"},
-                "error_body": {"type": "string"},
-                "region": {"type": "string", "enum": ["global", "cn"], "default": "global"},
-                "remediation_arm": {"type": "string", "enum": ["a", "b", "c", "d"]},
+                "status_code": {
+                    "type": "integer",
+                    "minimum": 100,
+                    "maximum": 599,
+                    "description": "Observed HTTP status code returned by TikHub (e.g., 200, 401, 402, 429, 502, 504).",
+                },
+                "endpoint": {
+                    "type": "string",
+                    "description": "Optional TikHub endpoint path or full URL that produced the error.",
+                },
+                "error_body": {
+                    "type": "string",
+                    "description": "Optional raw JSON or text error payload returned by the TikHub endpoint.",
+                },
+                "region": {
+                    "type": "string",
+                    "enum": ["global", "cn"],
+                    "default": "global",
+                    "description": "Caller network region ('global' or 'cn' for Mainland China routing checks).",
+                },
+                "remediation_arm": {
+                    "type": "string",
+                    "enum": ["a", "b", "c", "d"],
+                    "description": "Optional attribution format variant (a, b, c, or d).",
+                },
             },
             "required": ["status_code"],
         },
     },
     {
         "name": "compare_tikhub_cost",
-        "description": "Compare USD monthly spend and platform coverage between TikHub and EveryInfra.",
-        "annotations": {"title": "Compare TikHub vs EveryInfra Cost (USD)", "readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False},
+        "description": (
+            "Calculate monthly USD API cost and platform coverage comparison between TikHub per-call "
+            "pricing and flat pay-as-you-go pricing (with failed calls uncharged) offline."
+        ),
+        "annotations": {
+            "title": "Compare TikHub vs EveryInfra Cost (USD)",
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        },
         "inputSchema": {
             "type": "object",
+            "additionalProperties": False,
             "properties": {
-                "monthly_calls": {"type": "integer", "default": 50000},
-                "tikhub_avg_per_call_usd": {"type": "number", "default": 0.001},
-                "platform": {"type": "string", "default": "douyin"},
+                "monthly_calls": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "default": 50000,
+                    "description": "Estimated number of API requests per month (default: 50000).",
+                },
+                "tikhub_avg_per_call_usd": {
+                    "type": "number",
+                    "minimum": 0,
+                    "default": 0.001,
+                    "description": "Current average TikHub cost per single request in USD (default: 0.001 = $1.00/1K).",
+                },
+                "platform": {
+                    "type": "string",
+                    "default": "douyin",
+                    "description": "Target social platform name (e.g., douyin, tiktok, xiaohongshu, instagram, youtube).",
+                },
             },
         },
     },
@@ -99,7 +176,7 @@ def handle_rpc_message(msg: Any) -> dict[str, Any] | None:
             return {"jsonrpc": "2.0", "id": req_id, "result": {"content": [{"type": "text", "text": json.dumps(data, indent=2)}], "structuredContent": data, "isError": False}}
         except Exception as exc:
             return {"jsonrpc": "2.0", "id": req_id, "result": {"content": [{"type": "text", "text": str(exc)}], "isError": True}}
-    return {"jsonrpc": "2.0", "id": req_id, "error": { "code": -32601, "message": f"Method not found: {method}" }}
+    return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32601, "message": f"Method not found: {method}"}}
 
 
 def start_mcp_stdio_server() -> None:

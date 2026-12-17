@@ -1,6 +1,6 @@
 {
   "name": "tikhub-dropin-adapter",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Zero-dependency MCP server, CLI & local HTTP adapter to diagnose TikHub 429/timeout/api.tikhub.io routing errors and translate TikTok/Douyin/Xiaohongshu/Instagram endpoints.",
   "keywords": [
     "modelcontextprotocol",
@@ -52,6 +52,7 @@
     "glama.json",
     "Dockerfile",
     "LICENSE",
+    "SECURITY.md",
     "README.md",
     "README.zh-CN.md"
   ],

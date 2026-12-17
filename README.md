@@ -66,6 +66,12 @@ npx -y tikhub-dropin-adapter serve --port 8787 --dry-run
 npx -y tikhub-dropin-adapter translate "/api/v1/tiktok/app/v3/fetch_one_video?aweme_id=7340000000000000000" --pretty
 ```
 
+## Security & Privacy
+
+- **100% Offline & Zero Dependencies**: All MCP tools execute locally using only Node.js / Python standard libraries with zero outbound HTTP calls.
+- **No Credential Access**: Never reads, caches, or transmits API keys or environment variables.
+- **Strict Read-Only Annotations & Non-Root Container**: Every tool declares `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false`, and `Dockerfile` runs as non-root `USER node`. See [SECURITY.md](SECURITY.md).
+
 ## License
 
 MIT
