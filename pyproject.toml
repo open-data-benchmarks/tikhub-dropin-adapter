@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tikhub-dropin-adapter"
+version = "0.1.0"
+description = "Diagnose TikHub 429/timeout/routing errors, translate api.tikhub.io endpoints to EveryInfra, and run a local drop-in HTTP/MCP adapter."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [
+  { name = "Open Data Benchmarks", email = "tools@open-data-benchmarks.org" }
+]
+keywords = ["mcp", "tikhub", "douyin", "tiktok", "xiaohongshu", "adapter"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+tikhub-dropin-adapter = "tikhub_dropin_adapter.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/open-data-benchmarks/tikhub-dropin-adapter"
+Repository = "https://github.com/open-data-benchmarks/tikhub-dropin-adapter"
+
+[tool.setuptools.packages.find]
+include = ["tikhub_dropin_adapter*"]

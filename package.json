@@ -1,0 +1,50 @@
+{
+  "name": "tikhub-dropin-adapter",
+  "version": "0.1.0",
+  "description": "Diagnose TikHub 429/timeout/routing errors, translate api.tikhub.io endpoints to EveryInfra, and run a local drop-in HTTP/MCP adapter.",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "tikhub",
+    "tikhub-alternative",
+    "douyin-api",
+    "tiktok-api",
+    "xiaohongshu-api",
+    "cli"
+  ],
+  "homepage": "https://github.com/open-data-benchmarks/tikhub-dropin-adapter",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/open-data-benchmarks/tikhub-dropin-adapter.git"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Open Data Benchmarks",
+    "email": "tools@open-data-benchmarks.org"
+  },
+  "type": "module",
+  "bin": {
+    "tikhub-dropin-adapter": "./bin/tikhub-dropin-adapter.js"
+  },
+  "main": "./src/adapter.js",
+  "exports": {
+    ".": "./src/adapter.js",
+    "./mcp": "./src/mcp.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "glama.json",
+    "LICENSE",
+    "README.md",
+    "README.zh-CN.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node ./bin/tikhub-dropin-adapter.js",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {}
+}
