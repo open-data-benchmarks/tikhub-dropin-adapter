@@ -1,5 +1,7 @@
 # tikhub-dropin-adapter
 
+[![Glama MCP Server](https://glama.ai/mcp/servers/open-data-benchmarks/tikhub-dropin-adapter/badge)](https://glama.ai/mcp/servers/open-data-benchmarks/tikhub-dropin-adapter)
+
 [![npm version](https://img.shields.io/npm/v/tikhub-dropin-adapter)](https://www.npmjs.com/package/tikhub-dropin-adapter)
 [![PyPI version](https://img.shields.io/pypi/v/tikhub-dropin-adapter)](https://pypi.org/project/tikhub-dropin-adapter/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
@@ -54,3 +56,5 @@ npx -y tikhub-dropin-adapter serve --port 8787 --dry-run
 ## License
 
 MIT
+
+<!-- mcp-name: io.github.open-data-benchmarks/tikhub-dropin-adapter -->

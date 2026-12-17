@@ -1,6 +1,6 @@
 {
   "name": "tikhub-dropin-adapter",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Zero-dependency MCP server, CLI & local HTTP adapter to diagnose TikHub 429/timeout/api.tikhub.io routing errors and translate TikTok/Douyin/Xiaohongshu/Instagram endpoints.",
   "keywords": [
     "modelcontextprotocol",
@@ -60,5 +60,6 @@
     "start": "node bin/tikhub-dropin-adapter.js",
     "test": "node --test test/*.test.mjs"
   },
-  "dependencies": {}
+  "dependencies": {},
+  "mcpName": "io.github.open-data-benchmarks/tikhub-dropin-adapter"
 }
