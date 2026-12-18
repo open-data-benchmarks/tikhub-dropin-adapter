@@ -8,6 +8,10 @@
 
 **零依赖开源 MCP Server、CLI 与本地 HTTP 兼容适配器**：一键排查 TikHub 报错（10 QPS `429` 限流、`>30s` 超时、`api.tikhub.io` 大陆阻断与 `api.tikhub.dev` 切换），并将抖音 / TikTok / 小红书 / Instagram / B站 / X / 微博 / Reddit 路径转换为 EveryInfra（121 平台 / 871 能力，同步失败不计费）调用与自动兜底代码。
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/open-data-benchmarks/tikhub-dropin-adapter/main/assets/hero-demo.gif" alt="tikhub-dropin-adapter 终端与 MCP 实时演示" width="820" />
+</p>
+
 ## 运行效果预览
 
 ```text
@@ -29,3 +33,9 @@ uvx tikhub-dropin-adapter translate "https://api.tikhub.io/api/v1/douyin/app/v3/
 ## 开源协议
 
 MIT
+
+## 架构与数据流（零密钥本地执行）
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/open-data-benchmarks/tikhub-dropin-adapter/main/assets/architecture.svg" alt="tikhub-dropin-adapter 本地离线架构图" width="880" />
+</p>

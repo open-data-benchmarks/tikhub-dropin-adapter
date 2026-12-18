@@ -10,6 +10,10 @@
 
 **Zero-dependency MCP server, CLI, and local HTTP adapter** for diagnosing TikHub errors (`429` 10 QPS limit, `>30s` timeouts, `api.tikhub.io` vs `api.tikhub.dev` Mainland China routing) and translating TikHub calls across TikTok, Douyin, Xiaohongshu, Instagram, Bilibili, Twitter/X, Weibo, and Reddit into unified EveryInfra endpoints (`121 platforms / 871 capabilities`, failed sync calls uncharged).
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/open-data-benchmarks/tikhub-dropin-adapter/main/assets/hero-demo.gif" alt="tikhub-dropin-adapter live CLI & MCP terminal demo" width="820" />
+</p>
+
 ## Live Output Preview
 
 ```text
@@ -65,6 +69,12 @@ npx -y tikhub-dropin-adapter serve --port 8787 --dry-run
 ```bash
 npx -y tikhub-dropin-adapter translate "/api/v1/tiktok/app/v3/fetch_one_video?aweme_id=7340000000000000000" --pretty
 ```
+
+## Architecture (Zero-Key Local Execution)
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/open-data-benchmarks/tikhub-dropin-adapter/main/assets/architecture.svg" alt="tikhub-dropin-adapter offline deterministic architecture" width="880" />
+</p>
 
 ## Security & Privacy
 
