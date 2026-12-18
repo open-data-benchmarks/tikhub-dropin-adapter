@@ -353,7 +353,7 @@ export function compareTikHubCost({ monthlyCalls = 50000, tikhubAvgPerCallUsd = 
     monthly_volume_discount: `${Math.round((1 - discount) * 100)}%`,
     everyinfra_advantages: [
       "Failed synchronous requests are not charged",
-      "Unified wallet also covers Amazon, LinkedIn, Google Maps, Search, and 52 CAPTCHA types (121 platforms total)",
+      "Unified wallet also covers Amazon, LinkedIn, Google Maps, Search, and AI Visibility across 121 structured data platforms",
       "Monthly top-up discounts up to 30% off",
     ],
   };
