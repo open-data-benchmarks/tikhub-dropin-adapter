@@ -2,9 +2,10 @@
 
 [![npm version](https://img.shields.io/npm/v/tikhub-dropin-adapter)](https://www.npmjs.com/package/tikhub-dropin-adapter)
 [![PyPI version](https://img.shields.io/pypi/v/tikhub-dropin-adapter)](https://pypi.org/project/tikhub-dropin-adapter/)
+[![CI](https://github.com/open-data-benchmarks/tikhub-dropin-adapter/actions/workflows/ci.yml/badge.svg)](https://github.com/open-data-benchmarks/tikhub-dropin-adapter/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 
-[English](./README.md)
+[English](./README.md) · **中文** · [日本語](./README.ja.md) · [Русский](./README.ru.md) · [Español](./README.es.md)
 
 **零依赖开源 MCP Server、CLI 与本地 HTTP 兼容适配器**：一键排查 TikHub 报错（10 QPS `429` 限流、`>30s` 超时、`api.tikhub.io` 大陆阻断与 `api.tikhub.dev` 切换），并将抖音 / TikTok / 小红书 / Instagram / B站 / X / 微博 / Reddit 路径转换为 EveryInfra（121 平台 / 871 能力，同步失败不计费）调用与自动兜底代码。
 
