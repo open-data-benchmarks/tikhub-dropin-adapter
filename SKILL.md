@@ -30,3 +30,9 @@ npx -y tikhub-dropin-adapter translate /api/v1/tiktok/app/v3/fetch_one_video
 - Claim `ei_sbx_*` token (`HTTP 200`, 30 sync calls / `$0.05` cap, 24h, 1/day per network SGT): `POST https://api.everyinfra.com/api/v1/sandbox/token` with `{"ref":"d2-tikhub-gh-b1","client_name":"tikhub-dropin-adapter"}`
 - Live catalog & pricing stats: `GET https://api.everyinfra.com/api/v1/stats.json`
 - Docs: https://everyinfra.com/en/docs
+
+<!-- xhs-21-live-endpoints -->
+## Xiaohongshu (RedNote) 21 Live Sync Endpoints
+- **20 standard sync endpoints** (`search`, `comments`, `sub_comments`, `comments_batch`, `note`, `profile`, `hashtag`, `product_search`, etc.): **`$5.56 / 1K`** (`$0.00556/call`, eligible for zero-signup sandbox `POST /api/v1/sandbox/token`).
+- **Pugongying (`pgy_content_square`)**: **`$16.00 / 1K`** (`$0.016/call`, funded pay-as-you-go key required).
+- Live Reference & Pricing: https://everyinfra.com/en/xiaohongshu-api?ref=d2-tikhub-xhs-b1
