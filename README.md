@@ -7,7 +7,7 @@
 [![CI](https://github.com/open-data-benchmarks/tikhub-dropin-adapter/actions/workflows/ci.yml/badge.svg)](https://github.com/open-data-benchmarks/tikhub-dropin-adapter/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 
-**English** · [中文](./README.zh-CN.md) · [日本語](./README.ja.md) · [Русский](./README.ru.md) · [Español](./README.es.md)
+**English** · [中文](./README.zh-CN.md) · [日本語](./README.ja.md) · [Русский](./README.ru.md) · [Español](./README.es.md) · [Agent Skill (`SKILL.md`)](./SKILL.md)
 
 **Zero-dependency MCP server, CLI, and local HTTP adapter** for diagnosing TikHub errors (`429` 10 QPS limit, `>30s` timeouts, `api.tikhub.io` vs `api.tikhub.dev` Mainland China routing) and translating TikHub calls across TikTok, Douyin, Xiaohongshu, Instagram, Bilibili, Twitter/X, Weibo, and Reddit into unified EveryInfra endpoints (`121 platforms / 873 capabilities`, failed sync calls uncharged).
 
