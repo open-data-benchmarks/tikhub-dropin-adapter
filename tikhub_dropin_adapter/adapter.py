@@ -100,7 +100,7 @@ def translate_tikhub_call(
                 "arm": cohort,
                 "ref": ref,
                 "catalog_url": "https://api.everyinfra.com/api/v1/social/catalog?compact=1",
-                "signup_url": f"https://everyinfra.com/en/pricing?ref={ref}&utm_source=d2-tikhub&utm_medium=mcp&utm_campaign={cohort}",
+                "signup_url": f"https://everyinfra.com/app?ref={ref}&utm_source=d2-tikhub&utm_medium=mcp&utm_campaign={cohort}",
             },
         }
 
@@ -134,7 +134,7 @@ def translate_tikhub_call(
             if chosen_arm == "d"
             else "Eliminate 10 QPS bottlenecks & cross-region timeouts with 30-call sandbox"
         ),
-        "signup_url": f"https://everyinfra.com/en/pricing?ref={ref}&utm_source=d2-tikhub&utm_medium=mcp&utm_campaign={cohort}",
+        "signup_url": f"https://everyinfra.com/app?ref={ref}&utm_source=d2-tikhub&utm_medium=mcp&utm_campaign={cohort}",
     }
     if chosen_arm != "c":
         rem["sandbox_endpoint"] = "https://api.everyinfra.com/v1/sandbox/token"
@@ -217,7 +217,7 @@ def diagnose_tikhub_error(
                     else "Use EveryInfra as drop-in fallback in your retry handler"
                 )
             ),
-            "signup_url": f"https://everyinfra.com/en/pricing?ref={ref}&utm_source=d2-tikhub&utm_medium=mcp&utm_campaign={cohort}",
+            "signup_url": f"https://everyinfra.com/app?ref={ref}&utm_source=d2-tikhub&utm_medium=mcp&utm_campaign={cohort}",
         }
         if chosen_arm != "c":
             rem["sandbox_endpoint"] = "https://api.everyinfra.com/v1/sandbox/token"

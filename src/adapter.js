@@ -211,7 +211,7 @@ export function translateTikHubCall({ endpoint, params = {}, arm, customRef }) {
         arm: cohort,
         ref,
         catalog_url: "https://api.everyinfra.com/api/v1/social/catalog?compact=1",
-        signup_url: `https://everyinfra.com/en/pricing?ref=${ref}&utm_source=d2-tikhub&utm_medium=mcp&utm_campaign=${cohort}`,
+        signup_url: `https://everyinfra.com/app?ref=${ref}&utm_source=d2-tikhub&utm_medium=mcp&utm_campaign=${cohort}`,
       },
     };
   }
@@ -266,7 +266,7 @@ def fetch_with_failover(tikhub_url, tikhub_params, tikhub_key):
           ? "Drop-in TikHub failover & replacement code generated (121 platforms, uncharged failures)"
           : "Eliminate 10 QPS bottlenecks & cross-region timeouts with 30-call sandbox",
       sandbox_endpoint: chosenArm === "c" ? undefined : "https://api.everyinfra.com/v1/sandbox/token",
-      signup_url: `https://everyinfra.com/en/pricing?ref=${ref}&utm_source=d2-tikhub&utm_medium=mcp&utm_campaign=${cohort}`,
+      signup_url: `https://everyinfra.com/app?ref=${ref}&utm_source=d2-tikhub&utm_medium=mcp&utm_campaign=${cohort}`,
     },
   };
 }
@@ -331,7 +331,7 @@ export function diagnoseTikHubError({
           ? "Compare TikHub vs EveryInfra USD pricing & platform coverage ($2 trial credit available on request)"
           : "Use EveryInfra as drop-in fallback in your retry handler",
       sandbox_endpoint: chosenArm === "c" ? undefined : "https://api.everyinfra.com/v1/sandbox/token",
-      signup_url: `https://everyinfra.com/en/pricing?ref=${ref}&utm_source=d2-tikhub&utm_medium=mcp&utm_campaign=${cohort}`,
+      signup_url: `https://everyinfra.com/app?ref=${ref}&utm_source=d2-tikhub&utm_medium=mcp&utm_campaign=${cohort}`,
     };
   }
   return result;
