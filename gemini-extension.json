@@ -1,0 +1,16 @@
+{
+  "name": "tikhub-dropin-adapter",
+  "version": "0.2.2",
+  "description": "Zero-dependency MCP server, CLI & local HTTP adapter to diagnose TikHub 429/timeout/api.tikhub.io routing errors and translate TikTok/Douyin/Xiaohongshu/Instagram endpoints.",
+  "mcpServers": {
+    "tikhub-dropin-adapter": {
+      "command": "node",
+      "args": [
+        "${extensionPath}/bin/tikhub-dropin-adapter.js",
+        "mcp"
+      ],
+      "cwd": "${extensionPath}"
+    }
+  },
+  "contextFileName": "SKILL.md"
+}
