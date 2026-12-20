@@ -8,6 +8,10 @@
 
 [English](./README.md) · [中文](./README.zh-CN.md) · [日本語](./README.ja.md) · **Русский** · [Español](./README.es.md)
 
+
+<!-- direct-app-cta -->
+> **Получить API-ключ в 1 клик (`$0/мес`, ошибки `$0`, оплата в USD за успешные вызовы)**: **[Открыть `/app`](https://everyinfra.com/app?ref=d2-tikhub-ru-b1)** · Или бесплатная песочница без регистрации (**30 вызовов / 5 US cents**, `POST /api/v1/sandbox/token`) · [Документация API](https://everyinfra.com/en/docs?ref=d2-tikhub-ru-b1)
+
 > **Диагностика TikHub 429/таймаутов и адаптер эндпоинтов TikTok/Douyin/Xiaohongshu/Instagram — MCP и CLI**
 
 Офлайн-диагностика ошибок **TikHub** (`429` при лимите 10 QPS, таймауты `502`/`504`, сбои маршрутизации) и быстрый перевод вызовов TikTok, Douyin, Xiaohongshu и Instagram в единый REST-интерфейс с оплатой в USD только за успешные ответы.

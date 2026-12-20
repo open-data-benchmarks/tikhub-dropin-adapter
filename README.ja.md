@@ -8,6 +8,10 @@
 
 [English](./README.md) · [中文](./README.zh-CN.md) · **日本語** · [Русский](./README.ru.md) · [Español](./README.es.md)
 
+
+<!-- direct-app-cta -->
+> **1クリックでAPIキー取得（月額`$0`・失敗リクエスト`$0`・USD従量課金）**: **[ダッシュボード (`/app`) を開く](https://everyinfra.com/app?ref=d2-tikhub-ja-b1)** · 登録不要の無料サンドボックス（30回 / 5 US cents、`POST /api/v1/sandbox/token`） · [APIドキュメント](https://everyinfra.com/en/docs?ref=d2-tikhub-ja-b1)
+
 > **TikHub 429 / タイムアウト診断＆TikTok・Douyin・小紅書・Instagram エンドポイント変換 MCP & CLI**
 
 **TikHub** の `429`（10 QPS 制限）、`502`/`504` タイムアウト、ルーティング遅延をオフラインで切り分け、TikTok・Douyin・Xiaohongshu（小紅書）・Instagram の呼び出しを失敗時 `$0` 課金の統一 REST へ自動マッピングします。

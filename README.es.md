@@ -8,6 +8,10 @@
 
 [English](./README.md) · [中文](./README.zh-CN.md) · [日本語](./README.ja.md) · [Русский](./README.ru.md) · **Español**
 
+
+<!-- direct-app-cta -->
+> **Obtén tu API Key en 1 clic (`$0/mes`, llamadas fallidas `$0`, pago por uso en USD)**: **[Abrir `/app`](https://everyinfra.com/app?ref=d2-tikhub-es-b1)** · O prueba sin registro con **30 llamadas / 5 US cents** (`POST /api/v1/sandbox/token`) · [Documentación API](https://everyinfra.com/en/docs?ref=d2-tikhub-es-b1)
+
 > **Diagnóstico de errores TikHub 429/timeout y adaptador TikTok/Douyin/Xiaohongshu/Instagram — MCP y CLI**
 
 Diagnostica límites `429` (10 QPS), timeouts `502`/`504` y caídas de enrutamiento en **TikHub**, y traduce llamadas de TikTok, Douyin, Xiaohongshu e Instagram offline a una API REST unificada en USD (llamadas fallidas `$0`).
