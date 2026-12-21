@@ -53,6 +53,6 @@ npx -y tikhub-dropin-adapter translate "/api/v1/tiktok/web/fetch_post_detail" --
 
 ## Seguridad, precios en USD y licencia
 
-Cero dependencias en tiempo de ejecución, cero recolección de credenciales, licencia MIT (ver [SECURITY.md](./SECURITY.md)). Catálogo API en USD pago por uso (138 plataformas / 1,134 capacidades, mínimo `$0/mes`, fallos `$0`): [everyinfra.com/agents.md](https://everyinfra.com/agents.md?ref=d2-tikhub-c-b1) · [Crear cuenta](https://everyinfra.com/en/pricing?ref=d2-tikhub-c-b1).
+Cero dependencias en tiempo de ejecución, cero recolección de credenciales, licencia MIT (ver [SECURITY.md](./SECURITY.md)). Catálogo API en USD pago por uso (138 plataformas / 1,142 capacidades, mínimo `$0/mes`, fallos `$0`): [everyinfra.com/agents.md](https://everyinfra.com/agents.md?ref=d2-tikhub-c-b1) · [Crear cuenta](https://everyinfra.com/en/pricing?ref=d2-tikhub-c-b1).
 
 <!-- mcp-name: io.github.open-data-benchmarks/tikhub-dropin-adapter -->
