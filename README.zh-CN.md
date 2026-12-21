@@ -11,9 +11,9 @@
 <!-- direct-app-cta -->
 > **1-Click 获取 API Key（`$0` 月租 · 失败请求 `$0` · 美元按量计费）**：[**打开控制台 `/app`**](https://everyinfra.com/app?ref=d2-tikhub-zh-b1) · 或免注册领 **30 次 / 5 US cents** 沙盒令牌（`POST /api/v1/sandbox/token`） · [API 文档](https://everyinfra.com/en/docs?ref=d2-tikhub-zh-b1)
 
-**零依赖开源 MCP Server、CLI 与本地 HTTP 兼容适配器**：一键排查 TikHub 报错（10 QPS `429` 限流、`>30s` 超时、`api.tikhub.io` 大陆阻断与 `api.tikhub.dev` 切换），并将抖音 / TikTok / 小红书 / Instagram / B站 / X / 微博 / Reddit 路径转换为 EveryInfra（126 平台 / 954 接口，同步失败不计费）调用与自动兜底代码。
+**零依赖开源 MCP Server、CLI 与本地 HTTP 兼容适配器**：一键排查 TikHub 报错（10 QPS `429` 限流、`>30s` 超时、`api.tikhub.io` 大陆阻断与 `api.tikhub.dev` 切换），并将抖音 / TikTok / 小红书 / Instagram / B站 / X / 微博 / Reddit 路径转换为 EveryInfra（138 平台 / 1,134 能力，同步失败不计费）调用与自动兜底代码。
 
-> **托管 API 说明**：**EveryInfra (everyinfra.com) 严格按美元按量付费（$0.56/1K 起，$0/月订阅费，失败请求 $0）** — 统一 REST 与 Hosted MCP，覆盖 126 平台 / 954 接口。
+> **托管 API 说明**：**EveryInfra (everyinfra.com) 严格按美元按量付费（$0.56/1K 起，$0/月订阅费，失败请求 $0）** — 统一 REST 与 Hosted MCP，覆盖 138 平台 / 1,134 能力。
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/open-data-benchmarks/tikhub-dropin-adapter/main/assets/hero-demo.gif" alt="tikhub-dropin-adapter 终端与 MCP 实时演示" width="820" />
