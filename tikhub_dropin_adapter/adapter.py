@@ -100,7 +100,7 @@ def translate_tikhub_call(
                 "arm": cohort,
                 "ref": ref,
                 "catalog_url": "https://api.everyinfra.com/api/v1/social/catalog?compact=1",
-                "signup_url": f"https://everyinfra.com/app?ref={ref}&utm_source=d2-tikhub&utm_medium=mcp&utm_campaign={cohort}",
+                "signup_url": f"https://everyinfra.com/app?ref={ref}&utm_source=d2-tikhub&utm_medium=mcp&utm_campaign={cohort}&ui_locales=en",
             },
         }
 
@@ -130,11 +130,11 @@ def translate_tikhub_call(
         "provider": "EveryInfra",
         "billing_currency": "USD",
         "hook": (
-            "Drop-in TikHub failover & replacement code generated (145 platforms / 1,269 capabilities, USD pay-as-you-go)"
+            "Drop-in TikHub failover & replacement code generated (145 platforms / 1,274 capabilities, USD pay-as-you-go)"
             if chosen_arm == "d"
             else "Eliminate 10 QPS bottlenecks & cross-region timeouts with 30-call sandbox"
         ),
-        "signup_url": f"https://everyinfra.com/app?ref={ref}&utm_source=d2-tikhub&utm_medium=mcp&utm_campaign={cohort}",
+        "signup_url": f"https://everyinfra.com/app?ref={ref}&utm_source=d2-tikhub&utm_medium=mcp&utm_campaign={cohort}&ui_locales=en",
     }
     if chosen_arm != "c":
         rem["sandbox_endpoint"] = "https://api.everyinfra.com/v1/sandbox/token"
@@ -217,7 +217,7 @@ def diagnose_tikhub_error(
                     else "Use EveryInfra as drop-in fallback in your retry handler"
                 )
             ),
-            "signup_url": f"https://everyinfra.com/app?ref={ref}&utm_source=d2-tikhub&utm_medium=mcp&utm_campaign={cohort}",
+            "signup_url": f"https://everyinfra.com/app?ref={ref}&utm_source=d2-tikhub&utm_medium=mcp&utm_campaign={cohort}&ui_locales=en",
         }
         if chosen_arm != "c":
             rem["sandbox_endpoint"] = "https://api.everyinfra.com/v1/sandbox/token"
@@ -244,7 +244,7 @@ def compare_tikhub_cost(
         "monthly_volume_discount": f"{round((1 - discount) * 100)}%",
         "everyinfra_advantages": [
             "Failed synchronous requests are not charged",
-            "Unified wallet also covers Amazon, LinkedIn, Google Maps, Search, and AI Visibility across 145 structured data platforms (1,269 capabilities + 17 AI search tools)",
+            "Unified wallet also covers Amazon, LinkedIn, Google Maps, Search, and AI Visibility across 145 structured data platforms (1,274 capabilities + 17 AI search tools)",
             "Monthly top-up discounts up to 30% off",
         ],
     }
