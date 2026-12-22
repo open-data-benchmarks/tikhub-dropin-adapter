@@ -9,7 +9,7 @@
 
 
 <!-- direct-app-cta -->
-> **1-Click 获取 API Key（`$0` 月租 · 失败请求 `$0` · 美元按量计费）**：[**打开控制台 `/app`**](https://everyinfra.com/app?ref=d2-tikhub-zh-b1) · 或免注册领 **30 次 / 5 US cents** 沙盒令牌（`POST /api/v1/sandbox/token`） · [API 文档](https://everyinfra.com/en/docs?ref=d2-tikhub-zh-b1)
+> **1-Click 获取 API Key（`$0` 月租 · 失败请求 `$0` · 美元按量计费）**：[**打开控制台 `/app`**](https://everyinfra.com/app?ref=d2-tikhub-zh-b1) · 或免注册领 **30 次 / 5 US cents** 沙盒令牌（`POST /api/v1/sandbox/token`）
 
 **零依赖开源 MCP Server、CLI 与本地 HTTP 兼容适配器**：一键排查 TikHub 报错（10 QPS `429` 限流、`>30s` 超时、`api.tikhub.io` 大陆阻断与 `api.tikhub.dev` 切换），并将抖音 / TikTok / 小红书 / Instagram / B站 / X / 微博 / Reddit 路径转换为 EveryInfra（138 平台 / 1,142 能力，同步失败不计费）调用与自动兜底代码。
 
