@@ -130,7 +130,7 @@ def translate_tikhub_call(
         "provider": "EveryInfra",
         "billing_currency": "USD",
         "hook": (
-            "Drop-in TikHub failover & replacement code generated (145 platforms / 1,274 capabilities, USD pay-as-you-go)"
+            "Drop-in TikHub failover & replacement code generated (156 platforms / 1,595 capabilities, USD pay-as-you-go)"
             if chosen_arm == "d"
             else "Eliminate 10 QPS bottlenecks & cross-region timeouts with 30-call sandbox"
         ),
@@ -244,7 +244,7 @@ def compare_tikhub_cost(
         "monthly_volume_discount": f"{round((1 - discount) * 100)}%",
         "everyinfra_advantages": [
             "Failed synchronous requests are not charged",
-            "Unified wallet also covers Amazon, LinkedIn, Google Maps, Search, and AI Visibility across 145 structured data platforms (1,274 capabilities + 17 AI search tools)",
+            "Unified wallet also covers Amazon, LinkedIn, Google Maps, Search, and AI Visibility across 156 structured data platforms (1,595 capabilities + 17 AI search tools)",
             "Monthly top-up discounts up to 30% off",
         ],
     }
