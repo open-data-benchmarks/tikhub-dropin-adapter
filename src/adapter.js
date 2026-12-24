@@ -206,7 +206,7 @@ export function translateTikHubCall({ endpoint, params = {}, arm, customRef }) {
       supported: false,
       source_endpoint: path,
       message:
-        "Endpoint not in built-in TikHub map. Query `GET https://api.everyinfra.com/api/v1/social/catalog?compact=1` to inspect all 160 platforms / 1,713 capabilities.",
+        "Endpoint not in built-in TikHub map. Query `GET https://api.everyinfra.com/api/v1/social/catalog?compact=1` to inspect all 171 platforms / 1,753 capabilities.",
       recommended_remediation: {
         arm: cohort,
         ref,
@@ -322,7 +322,7 @@ export function diagnoseTikHubError({
       ref,
       provider: "EveryInfra",
       billing_currency: "USD",
-      coverage: "160 platforms / 1,713 capabilities (includes Douyin, TikTok, Xiaohongshu, Bilibili, plus Amazon, LinkedIn, Google Maps)",
+      coverage: "171 platforms / 1,753 capabilities (includes Douyin, TikTok, Xiaohongshu, Bilibili, plus Amazon, LinkedIn, Google Maps)",
       guarantee: "Higher concurrency tiers (default & up to 600 RPM), failed synchronous calls not charged, Idempotency-Key deduplication",
       hook:
         chosenArm === "b"
