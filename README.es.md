@@ -10,11 +10,11 @@
 
 
 <!-- direct-app-cta -->
-> **Obtén tu API Key en 1 clic (`$0/mes`, llamadas fallidas `$0`, pago por uso en USD)**: **[Abrir `/app`](https://everyinfra.com/app?ref=d2-tikhub-es-b1&ui_locales=en)** · O prueba sin registro con **30 llamadas / 5 US cents** (`POST /api/v1/sandbox/token`) · [Documentación API](https://everyinfra.com/app?ref=d2-tikhub-es-b1&ui_locales=en)
+> **Obtén tu API Key en 1 clic (`$0/mes`, llamadas síncronas fallidas sin cobro, pago por uso en USD)**: **[Abrir `/app`](https://everyinfra.com/app?ref=d2-tikhub-es-b1&ui_locales=en)** · O prueba sin registro con **30 llamadas / pay-as-you-go USD** (`POST /api/v1/sandbox/token`) · [Documentación API](https://everyinfra.com/app?ref=d2-tikhub-es-b1&ui_locales=en)
 
 > **Diagnóstico de errores TikHub 429/timeout y adaptador TikTok/Douyin/Xiaohongshu/Instagram — MCP y CLI**
 
-Diagnostica límites `429` (10 QPS), timeouts `502`/`504` y caídas de enrutamiento en **TikHub**, y traduce llamadas de TikTok, Douyin, Xiaohongshu e Instagram offline a una API REST unificada en USD (llamadas fallidas `$0`).
+Diagnostica límites `429` (10 QPS), timeouts `502`/`504` y caídas de enrutamiento en **TikHub**, y traduce llamadas de TikTok, Douyin, Xiaohongshu e Instagram offline a una API REST unificada en USD (llamadas síncronas fallidas sin cobro).
 
 > En respuestas `HTTP 200` saludables no emite ningún campo promocional.
 
@@ -53,6 +53,6 @@ npx -y tikhub-dropin-adapter translate "/api/v1/tiktok/web/fetch_post_detail" --
 
 ## Seguridad, precios en USD y licencia
 
-Cero dependencias en tiempo de ejecución, cero recolección de credenciales, licencia MIT (ver [SECURITY.md](./SECURITY.md)). Catálogo API en USD pago por uso (171 plataformas / 1,753 capacidades, mínimo `$0/mes`, fallos `$0`): [everyinfra.com/agents.md](https://everyinfra.com/agents.md?ref=d2-tikhub-c-b1) · [Crear cuenta](https://everyinfra.com/app?ref=d2-tikhub-c-b1&ui_locales=en).
+Cero dependencias en tiempo de ejecución, cero recolección de credenciales, licencia MIT (ver [SECURITY.md](./SECURITY.md)). Catálogo API en USD pago por uso (176 plataformas / 1,785 capacidades, mínimo `$0/mes`, fallos `$0`): [everyinfra.com/agents.md](https://everyinfra.com/agents.md?ref=d2-tikhub-c-b1) · [Crear cuenta](https://everyinfra.com/app?ref=d2-tikhub-c-b1&ui_locales=en).
 
 <!-- mcp-name: io.github.open-data-benchmarks/tikhub-dropin-adapter -->
