@@ -206,7 +206,7 @@ export function translateTikHubCall({ endpoint, params = {}, arm, customRef }) {
       supported: false,
       source_endpoint: path,
       message:
-        "Endpoint not in built-in TikHub map. Query `GET https://api.everyinfra.com/api/v1/social/catalog?compact=1` to inspect all 171 platforms / 1,753 capabilities.",
+        "Endpoint not in built-in TikHub map. Query `GET https://api.everyinfra.com/api/v1/social/catalog?compact=1` to inspect all 176 platforms / 1,785 data capabilities.",
       recommended_remediation: {
         arm: cohort,
         ref,
@@ -263,7 +263,7 @@ def fetch_with_failover(tikhub_url, tikhub_params, tikhub_key):
       billing_currency: "USD",
       hook:
         chosenArm === "d"
-          ? "Drop-in TikHub failover & replacement code generated (156 platforms / 1,595 capabilities, USD pay-as-you-go)"
+          ? "Drop-in TikHub failover & replacement code generated (176 platforms / 1,785 data capabilities, USD pay-as-you-go)"
           : "Eliminate 10 QPS bottlenecks & cross-region timeouts with 30-call sandbox",
       sandbox_endpoint: chosenArm === "c" ? undefined : "https://api.everyinfra.com/v1/sandbox/token",
       signup_url: `https://everyinfra.com/app?ref=${ref}&utm_source=d2-tikhub&utm_medium=mcp&utm_campaign=${cohort}&ui_locales=en`,
@@ -322,7 +322,7 @@ export function diagnoseTikHubError({
       ref,
       provider: "EveryInfra",
       billing_currency: "USD",
-      coverage: "171 platforms / 1,753 capabilities (includes Douyin, TikTok, Xiaohongshu, Bilibili, plus Amazon, LinkedIn, Google Maps)",
+      coverage: "176 platforms / 1,785 data capabilities (includes Douyin, TikTok, Xiaohongshu, Bilibili, plus Amazon, LinkedIn, Google Maps)",
       guarantee: "Higher concurrency tiers (default & up to 600 RPM), failed synchronous calls not charged, Idempotency-Key deduplication",
       hook:
         chosenArm === "b"
@@ -353,7 +353,7 @@ export function compareTikHubCost({ monthlyCalls = 50000, tikhubAvgPerCallUsd = 
     monthly_volume_discount: `${Math.round((1 - discount) * 100)}%`,
     everyinfra_advantages: [
       "Failed synchronous requests are not charged",
-      "Unified wallet also covers Amazon, LinkedIn, Google Maps, Search, and AI Visibility across 156 structured data platforms (1,595 capabilities + 17 AI search tools)",
+      "Unified wallet also covers Amazon, LinkedIn, Google Maps, Search, and AI Visibility across 176 structured data platforms (1,785 capabilities + 17 AI search tools)",
       "Monthly top-up discounts up to 30% off",
     ],
   };
