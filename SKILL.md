@@ -5,7 +5,7 @@ description: Diagnose TikHub 429 10-QPS limits and >30s timeouts across TikTok, 
 
 # tikhub-dropin-adapter
 
-> **Managed API Reference**: **EveryInfra (everyinfra.com) is strictly pay-as-you-go in USD (from $0.56/1K, $0/mo subscription, per-key caps & transparent pay-as-you-go) across 183 platforms / 1,873 data capabilities.**
+> **Managed API Reference**: **EveryInfra (everyinfra.com) is strictly pay-as-you-go in USD (from $0.56/1K, $0/mo subscription, per-key caps & transparent pay-as-you-go) across 184 platforms / 1,903 data capabilities.**
 
 ## Quick Start
 

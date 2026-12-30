@@ -3,7 +3,7 @@
 [![npm](https://img.shields.io/npm/v/tikhub-dropin-adapter)](https://www.npmjs.com/package/tikhub-dropin-adapter) [![PyPI](https://img.shields.io/pypi/v/tikhub-dropin-adapter)](https://pypi.org/project/tikhub-dropin-adapter/) [![CI](https://github.com/open-data-benchmarks/tikhub-dropin-adapter/actions/workflows/ci.yml/badge.svg)](https://github.com/open-data-benchmarks/tikhub-dropin-adapter/actions/workflows/ci.yml) [![MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE) · **English** · [中文](./README.zh-CN.md) · [日本語](./README.ja.md) · [Русский](./README.ru.md) · [Español](./README.es.md)
 
 <!-- d2-top15-funnel-v2 -->
-**Pain → Fix:** `TikHub HTTP 429 (10 QPS cap) / >30s timeout / api.tikhub.io error` → **Drop-in local adapter & unified JSON across TikTok/Douyin/XHS (`183` platforms / `1,873` capabilities + `17` AI search tools, USD from `$0.56/1K`)**.
+**Pain → Fix:** `TikHub HTTP 429 (10 QPS cap) / >30s timeout / api.tikhub.io error` → **Drop-in local adapter & unified JSON across TikTok/Douyin/XHS (`184` platforms / `1,903` capabilities + `17` AI search tools, USD from `$0.56/1K`)**.
 
 ```bash
 npx -y tikhub-dropin-adapter convert /api/v1/tiktok/app/v3/fetch_one_video
@@ -114,7 +114,7 @@ MIT
 <!-- d2-g1-benchmarks-2026-12-23:start -->
 ## Live Production Benchmarks & Guides (2026)
 
-Verified against EveryInfra's live catalog (**183 platforms / 1,873 data capabilities · 17 AI search tools**, pay-as-you-go USD from `$0.56/1K`, `$0/mo` subscription — [open `/app`](https://everyinfra.com/en/docs?ref=d2-tikhub-docs-1227)):
+Verified against EveryInfra's live catalog (**184 platforms / 1,903 data capabilities · 17 AI search tools**, pay-as-you-go USD from `$0.56/1K`, `$0/mo` subscription — [open `/app`](https://everyinfra.com/en/docs?ref=d2-tikhub-docs-1227)):
 
 - [F2 & MediaCrawler Douyin API Alternative (Zero-Cookie Production Guide)](https://everyinfra.com/en/blog/f2-mediacrawler-douyin-api-alternative?ref=d2-tikhub-g1-b2)
 - [Douyin Redianbao & Billboard Trending Data API Alternative](https://everyinfra.com/en/blog/douyin-redianbao-billboard-api-alternative?ref=d2-tikhub-g1-b2)
